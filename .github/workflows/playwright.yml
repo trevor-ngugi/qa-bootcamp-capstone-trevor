@@ -21,6 +21,8 @@ jobs:
       env:
         CI: true
         PLAYWRIGHT_HTML_REPORT: playwright-report
+      
+      
     - uses: actions/upload-artifact@v5
       if: ${{ !cancelled() }}
       with:
