@@ -109,6 +109,27 @@ The following assumptions will be used until the product owner clarifies the exp
 | TC20 | Observe filter response time | Apply category and price filters and measure response time. | Filtering meets the agreed performance target. | Product owner's answers | UI + API | Yes |
 | TC21 | Verify API product data | Retrieve products through the documented API and validate returned product information. | API returns valid product data consistent with documented behaviour. | API documentation | API | Yes |
 
+### thursday automation selection
+
+#### selected cases and reasons
+
+| Test case | Why I chose it |
+| --- | --- |
+| TC01 – UI product search (positive) | Product search is a core requirement. This test protects the main shopper journey and is repeatable using an existing product. |
+| TC02 – UI product search (negative) | It checks how the application handles a search with no matching products, helping prevent confusing or misleading results. |
+| TC03 – UI category filter | Category filtering is a core requirement and can be verified by checking the category of the displayed products. |
+| TC04 – UI price range filter | Price filtering directly affects product discovery. It is repeatable and can be checked against the selected minimum and maximum prices. |
+| TC05 – API product search (positive) | It verifies that the search endpoint returns relevant products and protects the underlying search functionality. |
+| TC06 – API product search (negative) | It checks how the API handles a valid search request with no matching products, rather than only testing successful searches. |
+| TC07 – API category filter | It verifies that the API returns products belonging to the requested category and helps identify incorrect filtering at the data level. |
+| TC08 – API price sorting | It checks that the API returns products in the requested ascending price order, protecting the sorting functionality. |
+
+#### manual test evidence
+| Test case | Pass/fail | Observation | Evidence |
+| --- | --- | --- | --- |
+| TC02 – UI product search (negative) | Pass | When an item that is not sold in the shop is searched for, the item is not displayed. | [View evidence](../images/negativeSearch2.png) |
+| TC04 – UI price range filter | Pass | Items shown in the shop fall within the selected price range. | [View evidence](../images/priceRange2.png) |
+
 ## Test Data and enviroment
 ### Test Data
 Test data will be retrieved dynamically from the Toolshop catalogue.
