@@ -1,16 +1,38 @@
 # Test plan structure
 
 ## Scope
-to test the follwoing features
-- Search returns irrelevant or incorrect products
-- Price filtering displays products outside the selected range.
-- Category and price filters fail when used together.
-- Sorting displays products in the wrong order.
-- Applying or clearing one filter unintentionally removes another active filter.
-- Search fails with different letter cases or partial product names.
-- Search and filtering provide no clear feedback when there are no matching products.
-- Search, filtering or sorting takes too long.
-- Search, filtering and sorting are unavailable or difficult to use on mobile.
+
+
+to test the following features
+
+### product search
+- Search products using their names.
+- Search using partial product names.
+- Search using different letter cases.
+- Search using product names containing spaces.
+- Handle searches that return no matching products.
+- Clear previously entered search terms.
+
+### category and price filtering
+- Filter products by category.
+- Filter products using minimum and maximum prices.
+- Apply category and price filters simultaneously.
+- Verify that returned products satisfy the selected filters.
+- Clear filters independently.
+- Handle empty results and invalid price ranges.
+
+### product sorting
+- Sort products alphabetically (A–Z and Z–A).
+- Sort products by price (low-to-high and high-to-low).
+- Verify sorting consistency across pagination.
+- Preserve search and filter criteria when sorting.
+
+### feature interactions
+- Search and filter products together.
+- Search, filter and sort products together.
+- Navigate between pages after applying filters and sorting.
+- Verify that outdated results are not displayed after changing search criteria.
+
 
 ## Exclusions
 the follwoing are to be excluded from the  test
@@ -67,12 +89,12 @@ The following assumptions will be used until the product owner clarifies the exp
 | --- | --- | --- | --- | --- | --- | --- |
 | TC01 | Search for an existing product | Enter a valid product name and submit. | Relevant matching products are returned. | Brief | UI + API | Yes |
 | TC02 | Search using a partial product name | Enter part of an existing product name. | Matching products are returned. | Assumption A2 | UI + API | Yes |
-| TC03 | Search using different letter cases | Search using uppercase and lowercase versions of the same product name. | Equivalent matching results are returned. | Assumption A1 | UI + API | Yes |
+| TC03 | Search using different letter cases | Search using uppercase and lowercase versions of the same product name. | Equivalent matching results are returned. | Product owners answer | UI + API | Yes |
 | TC04 | Search for a non-existent product | Enter a unique product name that does not exist. | No irrelevant products are returned and clear feedback is displayed. | Assumption A5 | UI + API | Yes |
 | TC05 | Clear a search term | Enter a product name, submit, then click the clear button. | Search term is cleared and the appropriate unfiltered results are restored. | Assumption A4 / A5 | UI | Yes |
 | TC06 | Filter products by category | Select an available category. | All returned products belong to the selected category. | Brief | UI + API | Yes |
 | TC07 | Filter products by minimum and maximum price | Set a minimum and maximum price. | All returned products fall within the selected range. | Brief + Assumption A7 | UI + API | Yes |
-| TC08 | Test price boundaries | Apply a price range and check products priced exactly at its minimum and maximum. | Products on both boundaries are included. | Assumption A7 | UI + API | Yes |
+| TC08 | Test price boundaries | Apply a price range and check products priced exactly at its minimum and maximum. | Products on both boundaries are included. | Product owner answer | UI + API | Yes |
 | TC09 | Apply category and price filters together | Select a category and set a price range. | Every returned product belongs to the category and falls within the price range. | Brief + Assumption A9 | UI + API | Yes |
 | TC10 | Clear one filter while another is active | Apply category and price filters, then clear only the category filter. | The price filter remains active. | Assumption A10 | UI | Yes |
 | TC11 | Apply an invalid price range | Enter a minimum price greater than the maximum price. | Invalid range is prevented or clearly handled. | Assumption A8 | UI + API | Yes |
@@ -82,7 +104,7 @@ The following assumptions will be used until the product owner clarifies the exp
 | TC15 | Sort products low-to-high | Select price ascending. | Product prices are arranged from lowest to highest. | Brief + Assumption A12 | UI + API | Yes |
 | TC16 | Sort products high-to-low | Select price descending. | Product prices are arranged from highest to lowest. | Brief + Assumption A12 | UI + API | Yes |
 | TC17 | Search, filter and sort together | Search for a product, apply category and price filters, then sort results. | All returned products satisfy the search and filter criteria and follow the selected sorting order. | Brief + Assumptions A2, A9, A14 | UI | Yes |
-| TC18 | Check mobile product discovery | Open the website using a mobile viewport and access search, filters and sorting. | Product discovery controls are accessible and usable. | Assumption A16 | UI | Yes |
+| TC18 | Check mobile product discovery | Open the website using a mobile viewport and access search, filters and sorting. | Product discovery controls are accessible and usable. | Product owner answer | UI | Yes |
 | TC19 | Observe search response time | Perform a search and measure the response time. | Response time meets the agreed performance target. | Product owner's answers | UI + API | Yes |
 | TC20 | Observe filter response time | Apply category and price filters and measure response time. | Filtering meets the agreed performance target. | Product owner's answers | UI + API | Yes |
 | TC21 | Verify API product data | Retrieve products through the documented API and validate returned product information. | API returns valid product data consistent with documented behaviour. | API documentation | API | Yes |
