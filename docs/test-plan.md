@@ -124,11 +124,17 @@ The following assumptions will be used until the product owner clarifies the exp
 | TC07 – API category filter | It verifies that the API returns products belonging to the requested category and helps identify incorrect filtering at the data level. |
 | TC08 – API price sorting | It checks that the API returns products in the requested ascending price order, protecting the sorting functionality. |
 
-#### manual test evidence
+#### Manual test evidence
 | Test case | Pass/fail | Observation | Evidence |
 | --- | --- | --- | --- |
 | TC02 – UI product search (negative) | Pass | When an item that is not sold in the shop is searched for, the item is not displayed. | [View evidence](../images/negativeSearch2.png) |
 | TC04 – UI price range filter | Pass | Items shown in the shop fall within the selected price range. | [View evidence](../images/priceRange2.png) |
+
+#### Automated tests done
+
+- TC01-both UI and api test
+- TC13-api price sorting  test
+
 
 ## Test Data and enviroment
 ### Test Data
